@@ -124,14 +124,18 @@ test("rejects dirty pinned artifact inputs but permits unrelated local edits", (
   }
 });
 
-test("uses the frozen consumer inventory when a producer drops a golden", () => {
+test("rejects producer golden removals against the frozen consumer inventory", () => {
   const value = fixture();
   try {
-    writeFileSync(join(value.producerRoot, "fixture", "manifest.json"), JSON.stringify({goldens: []}));
-    assert.throws(
-      () => verify({matrixPath: value.matrixPath, consumerRoot: join(value.root, "consumers"), producerRoot: value.producerRoot}),
-      /golden inventory differs/
-    );
+    const producer = join(value.producerRoot, "fixture");
+    const verifyFixture = () => verify({matrixPath: value.matrixPath,
+      consumerRoot: join(value.root, "consumers"), producerRoot: value.producerRoot});
+    writeFileSync(join(producer, "manifest.json"), JSON.stringify({goldens: []}));
+    assert.throws(verifyFixture, /golden inventory differs/);
+
+    const schemaLine = readFileSync(join(producer, "SHA256SUMS"), "utf8").split("\n")[0];
+    writeFileSync(join(producer, "SHA256SUMS"), schemaLine + "\n");
+    assert.throws(verifyFixture, /golden inventory differs/);
   } finally {
     rmSync(value.root, {recursive: true, force: true});
   }
@@ -145,20 +149,6 @@ test("keeps provenance differences separate from frozen wire compatibility", () 
     writeFileSync(join(producer, "SHA256SUMS"), inventory +
       `${"b".repeat(64)}  README.md\n${"c".repeat(64)}  ../../conformance/cases/fixture.json\n`);
     verify({matrixPath: value.matrixPath, consumerRoot: join(value.root, "consumers"), producerRoot: value.producerRoot});
-  } finally {
-    rmSync(value.root, {recursive: true, force: true});
-  }
-});
-
-test("rejects a producer golden removal even when its manifest and inventory both shrink", () => {
-  const value = fixture();
-  try {
-    const producer = join(value.producerRoot, "fixture");
-    writeFileSync(join(producer, "manifest.json"), JSON.stringify({goldens: []}));
-    const schemaLine = readFileSync(join(producer, "SHA256SUMS"), "utf8").split("\n")[0];
-    writeFileSync(join(producer, "SHA256SUMS"), schemaLine + "\n");
-    assert.throws(() => verify({matrixPath: value.matrixPath,
-      consumerRoot: join(value.root, "consumers"), producerRoot: value.producerRoot}), /golden inventory differs/);
   } finally {
     rmSync(value.root, {recursive: true, force: true});
   }
