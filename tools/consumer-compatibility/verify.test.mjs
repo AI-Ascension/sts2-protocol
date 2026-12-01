@@ -105,6 +105,31 @@ test("rejects an omitted required consumer and duplicate profile consumer", () =
   }
 });
 
+test("compares golden checksum inventories when both manifests omit declarations", () => {
+  const value = fixture();
+  try {
+    const consumerRoot = join(value.root, "consumers");
+    const consumer = join(consumerRoot, "fixture-consumer", "artifact", "fixture");
+    const producer = join(value.producerRoot, "fixture");
+    for (const artifact of [producer, consumer]) {
+      writeFileSync(join(artifact, "manifest.json"), "{}");
+    }
+    const verifyFixture = () => verify({
+      matrixPath: value.matrixPath,
+      consumerRoot,
+      producerRoot: value.producerRoot
+    });
+    verifyFixture();
+
+    const producerInventory = join(producer, "SHA256SUMS");
+    const [schemaLine] = readFileSync(producerInventory, "utf8").split("\n");
+    writeFileSync(producerInventory, schemaLine + "\n");
+    assert.throws(verifyFixture, /wire golden inventory differs/);
+  } finally {
+    rmSync(value.root, {recursive: true, force: true});
+  }
+});
+
 test("rejects dirty pinned artifact inputs but permits unrelated local edits", () => {
   const value = fixture();
   const checkout = join(value.root, "consumers", "fixture-consumer");
