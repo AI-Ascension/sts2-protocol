@@ -1,0 +1,84 @@
+{
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
+ "fingerprint": "c25c059c29d738de2ae6150547e120a9dd645fc42aba459db5c9db63388dd82e",
+ "inputs": {
+  "description": "Validate shared STS2 metadata contracts (identity, versions, error envelopes) with language-neutral schemas and golden test vectors.",
+  "icon_sha256": null,
+  "language": "Rust",
+  "license": "MIT",
+  "override_sha256": "630742e601b8f4b21bc74727b88c7bdb7af3128d011a20ef5067a76d5f3e88a8",
+  "owner": "AI-Ascension",
+  "repo": "sts2-protocol",
+  "topics": [
+   "ai-ascension",
+   "conformance",
+   "conformance-testing",
+   "json-schema",
+   "protocol",
+   "rust",
+   "schema-validation",
+   "slay-the-spire-2",
+   "specification"
+  ],
+  "type": "workspace",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 58976,
+   "chips": [
+    {
+     "box": [
+      520,
+      243.0,
+      120.0,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Rust 1.97.1"
+    },
+    {
+     "box": [
+      652.0,
+      243.0,
+      160.7,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "JSON Schema"
+    },
+    {
+     "box": [
+      824.8,
+      243.0,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "c25c059c29d738de2ae6150547e120a9dd645fc42aba459db5c9db63388dd82e",
+   "icon_source": "family-wordmark",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1354378136,
+   "scale": 2,
+   "sha256": "75ed8244b425a25186bca2b05bcea7eac3bcd52b0caac4f454b6eb2ac226ab7f"
+  },
+  "card.svg": {
+   "bytes": 20738,
+   "fingerprint": "c25c059c29d738de2ae6150547e120a9dd645fc42aba459db5c9db63388dd82e",
+   "repository_id": 1354378136,
+   "sha256": "1a8eb6508c2eab45770867fa979d81044bd6266f16357e0c598ebad0727737bc"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
